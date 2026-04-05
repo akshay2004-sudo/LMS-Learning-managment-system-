@@ -1,0 +1,137 @@
+/* Base styles */
+body {
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.3s ease;
+}
+
+/* Animated Gradient Background */
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -10;
+    overflow: hidden;
+    background: #f0f9ff; /* light:bg-sky-50 */
+}
+.dark .animated-bg {
+    background: #030712; /* dark:bg-gray-950 */
+}
+
+.animated-bg::before,
+.animated-bg::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+    z-index: -1;
+}
+
+/* Blob 1 (Light) */
+.animated-bg::before {
+    width: 40vw;
+    height: 40vw;
+    min-width: 300px;
+    min-height: 300px;
+    top: 10%;
+    left: 10%;
+    background: rgba(96, 165, 250, 0.7);
+    animation: blob-1 15s infinite ease-in-out;
+}
+
+/* Blob 2 (Light) */
+.animated-bg::after {
+    width: 50vw;
+    height: 50vw;
+    min-width: 400px;
+    min-height: 400px;
+    bottom: 5%;
+    right: 5%;
+    background: rgba(192, 132, 252, 0.7);
+    animation: blob-2 18s infinite ease-in-out;
+}
+
+/* Dark Mode Blobs */
+.dark .animated-bg::before {
+    background: rgba(37, 99, 235, 0.5);
+}
+.dark .animated-bg::after {
+    background: rgba(124, 58, 237, 0.5);
+}
+
+/* Glassmorphism Panel Class */
+.glass-panel {
+    background: theme('colors.glass-light');
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid theme('colors.border-light');
+}
+.dark .glass-panel {
+    background: theme('colors.glass-dark');
+    border: 1px solid theme('colors.border-dark');
+}
+
+/* Scroll Animation Classes */
+.scroll-animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.scroll-animate.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 0.5rem;
+}
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+    display: block;
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    background: #22c55e;
+    color: white;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: bottom 0.5s ease-in-out;
+    z-index: 100;
+}
+.toast.show {
+    bottom: 2rem;
+}
+.toast.error {
+    background: #ef4444;
+}
+
+/* -------------------------------------------------- */
+/*                   HERO FIX SECTION                 */
+/* -------------------------------------------------- */
+
+/* Force animated background behind all content */
+.animated-bg,
+.animated-bg::before,
+.animated-bg::after {
+    z-index: -1 !important;
+}
+
+/* Ensure hero section is always visible */
+.scroll-animate.visible {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}

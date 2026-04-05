@@ -1,0 +1,114 @@
+/* Base styles for the themes */
+:root {
+    --bg-start: #0f172a; /* Dark Blue */
+    --bg-end: #1e293b; /* Slate Blue */
+    --text-primary: #f8fafc; /* Light Text */
+    --glass-bg: rgba(255, 255, 255, 0.08); /* Very light glass, slightly more visible */
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --form-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    --glow-color: #3b82f6; /* Blue glow */
+    --input-bg: rgba(255, 255, 255, 0.05);
+    --form-bg-color: #1a2332; /* Slightly dark background for form blur effect */
+}
+
+html[data-theme='light'] {
+    --bg-start: #f1f5f9; /* Light Gray */
+    --bg-end: #e2e8f0; /* Lighter Gray */
+    --text-primary: #0f172a; /* Dark Text */
+    --glass-bg: rgba(255, 255, 255, 0.75); /* Transparent White */
+    --glass-border: rgba(255, 255, 255, 0.9);
+    --form-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    --glow-color: #2563eb; /* Darker Blue glow */
+    --input-bg: rgba(0, 0, 0, 0.05);
+    --form-bg-color: #f7f7f7;
+}
+
+/* Applying custom CSS variables for the glass effect and background */
+.glass-container {
+    background-color: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--form-shadow);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    transition: all 0.3s ease-in-out;
+}
+
+.liquid-bg {
+    background-image: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+    transition: all 0.5s ease-in-out;
+}
+
+/* Form background is a blend of theme color and blur */
+.registration-form-card {
+    background-color: var(--form-bg-color);
+    background-blend-mode: overlay;
+}
+
+/* Input styling with glass effect */
+.glass-input {
+    background-color: var(--input-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+.glass-input:focus {
+    background-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 0 3px var(--glow-color);
+    outline: none;
+    border-color: var(--glow-color);
+}
+
+/* Style for the amount display (zero amount) */
+.zero-amount {
+    font-size: 2.5rem; /* Larger font */
+    font-weight: 800; /* Extra bold */
+    text-shadow: 0 0 10px var(--glow-color);
+    padding: 0.5rem 1rem;
+    border-radius: 0.75rem;
+    background-color: rgba(60, 130, 246, 0.2); /* Light blue highlight */
+    color: var(--text-primary);
+}
+
+/* Style for theme toggle */
+.theme-toggle-btn {
+    background-color: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+}
+
+/* Message Box styling */
+.message-box {
+    position: fixed;
+    top: 6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1rem 2rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    z-index: 50;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+.message-box.success {
+    background-color: rgba(16, 185, 129, 0.9); /* Green */
+    color: white;
+}
+.message-box.error {
+    background-color: rgba(239, 68, 68, 0.9); /* Red */
+    color: white;
+}
+
+/* Dropdown specific styling for better contrast/visibility */
+.dropdown-item-hover:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Light hover effect for glass */
+}
+html[data-theme='light'] .dropdown-item-hover:hover {
+    background-color: rgba(0, 0, 0, 0.05); /* Darker hover effect for light mode */
+}

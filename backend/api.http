@@ -1,0 +1,12 @@
+### Get all courses
+GET http://localhost:8080/api/courses
+
+### Add new course
+POST http://localhost:8080/api/courses
+Content-Type: application/json
+
+{
+    "title": "AI&ML  Course",
+    "description": "Comprehensive course on Artificial Intelligence and Machine Learning.",
+}
+

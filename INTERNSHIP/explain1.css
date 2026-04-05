@@ -1,0 +1,174 @@
+/* --- Base & Typography --- */
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    overflow-y: auto;       /* allows full content to appear */
+}
+
+
+/* --- Page Load Fade-in --- */
+#app-container {
+    opacity: 1 !important;
+}
+
+
+
+
+/* --- Animated Gradient Blob Background --- */
+.gradient-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    z-index: -10;
+    background-color: #f3f4f6; /* Slate 100 fallback */
+    transition: background-color 0.3s ease;
+}
+
+.dark .gradient-bg {
+    background-color: #0f172a; /* Slate 900 fallback */
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: move 25s infinite alternate;
+    transition: opacity 0.3s ease;
+}
+
+.dark .blob {
+    opacity: 0.25;
+    filter: blur(100px);
+}
+
+.blob-1 {
+    width: 500px; height: 500px;
+    top: -100px; left: -100px;
+    background: #4F46E5; /* Indigo */
+}
+
+.blob-2 {
+    width: 400px; height: 400px;
+    top: 40%; left: 20%;
+    background: #2563EB; /* Royal Blue */
+    animation-duration: 20s;
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    width: 450px; height: 450px;
+    bottom: -150px; right: -100px;
+    background: #7C3AED; /* Violet */
+    animation-duration: 30s;
+}
+
+.blob-4 {
+    width: 300px; height: 300px;
+    top: 20%; right: 30%;
+    background: #10B981; /* Emerald */
+    animation-duration: 15s;
+    animation-delay: -10s;
+}
+
+@keyframes move {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(50px, 100px) scale(1.1); }
+    100% { transform: translate(-50px, -50px) scale(0.95); }
+}
+
+/* --- Liquid Glassmorphism Panel --- */
+.glass-panel {
+    background-color: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.dark .glass-panel {
+    background-color: rgba(20, 25, 40, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Glass button style */
+.glass-btn {
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.2s ease;
+}
+
+.glass-btn:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-1px);
+}
+
+.dark .glass-btn {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dark .glass-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- Custom Scrollbar --- */
+.custom-scroll::-webkit-scrollbar { width: 6px; }
+.custom-scroll::-webkit-scrollbar-track { background: transparent; }
+.custom-scroll::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.5);
+    border-radius: 10px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.8); }
+
+/* --- Hamburger Animation --- */
+.hamburger-line { transition: all 0.3s ease-in-out; }
+.nav-open .hamburger-line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.nav-open .hamburger-line:nth-child(2) { opacity: 0; }
+.nav-open .hamburger-line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* --- Premium Button Glow --- */
+.premium-btn { transition: all 0.3s ease; }
+.premium-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+.premium-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* --- Animations --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+.final-btn {
+    background: #7c3aed;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    margin-top: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.final-btn:hover {
+    background:#8b5cf6;
+    transform: scale(1.05);
+}
+.hidden { display:none; }
+.final-assess-btn {
+    backdrop-filter: blur(20px);
+    background: rgba(255, 0, 102, 0.15);
+    transition: 0.25s ease;
+}
+.final-assess-btn:hover{
+    background: rgba(255,0,102,0.35);
+    transform: scale(1.03);
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard — Cognifly</title>
+  <link href="https://cdn.jsdelivr.net/npm/inter-ui@3.19.3/Inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <h2>Cognifly — Admin</h2>
+      <div>
+        <button id="theme-toggle" class="btn btn-ghost">Toggle Theme</button>
+        <button id="logout" class="btn btn-ghost">Logout</button>
+      </div>
+    </div>
+    <div class="layout">
+      <aside class="sidebar">
+        <strong>Administrator</strong>
+        <div id="admin-email-display" class="muted"></div>
+        <nav class="nav">
+          <a href="#" data-page="dashboard" class="sidebar-link active">Dashboard</a>
+          <a href="#" data-page="courses" class="sidebar-link">Courses</a>
+          <a href="#" data-page="users" class="sidebar-link">Users</a>
+          <a href="#" data-page="settings" class="sidebar-link">Settings</a>
+        </nav>
+      </aside>
+      <main>
+        <section id="page-dashboard" class="page-content">
+          <div class="cards">
+            <div class="card">
+              <h4>Total Courses</h4>
+              <div class="num" id="total-courses">0</div>
+            </div>
+            <div class="card">
+              <h4>Total Enrollments</h4>
+              <div class="num" id="total-enrollments">0</div>
+            </div>
+            <div class="card">
+              <h4>Total Users</h4>
+              <div class="num" id="total-users">0</div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h4>Pending Course Approvals</h4>
+            <div id="pending-list"></div>
+          </div>
+        </section>
+        <section id="page-courses" class="page-content hidden">
+          <h3>Courses</h3>
+          <div class="card" style="margin-top:16px">
+            <table>
+              <thead>
+                <tr><th>Title</th><th>Mentor</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="courses-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="page-users" class="page-content hidden">
+          <div class="between">
+            <h3>Users</h3>
+            <button id="open-add-user" class="btn btn-primary">Add User +</button>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Email</th><th>Role</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="users-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="page-settings" class="page-content hidden">
+          <div class="card">
+            <h3>Settings</h3>
+            <form id="settings-form">
+              <label>Admin Name</label>
+              <input id="admin-name">
+              <button class="btn btn-primary" style="margin-top:10px">Save</button>
+            </form>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+  <div id="modal-user" class="modal hidden">
+    <div class="modal-panel">
+      <h3 id="modal-user-title">Add User</h3>
+      <form id="user-form">
+        <label>Name</label>
+        <input id="user-name" required>
+        <label>Email</label>
+        <input id="user-email" type="email" required>
+        <label>Password</label>
+        <input id="user-password" type="password" required>
+        <label>Role</label>
+        <select id="user-role">
+          <option value="student">Student</option>
+          <option value="mentor">Mentor</option>
+        </select>
+        <div id="mentor-course-limit-box" class="hidden">
+          <label>Max Courses Allowed</label>
+          <select id="mentor-course-limit">
+            <option value="1">1 Course</option>
+            <option value="2">2 Courses</option>
+            <option value="3">3 Courses</option>
+            <option value="4">4 Courses</option>
+            <option value="5">5 Courses</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="user-cancel" class="btn btn-ghost">Cancel</button>
+          <button class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="modal-review" class="modal hidden">
+    <div class="modal-panel">
+      <h3>Write Review</h3>
+      <textarea id="review-text" rows="5"></textarea>
+      <div class="modal-actions">
+        <button id="review-cancel" class="btn btn-ghost">Cancel</button>
+        <button id="review-submit" class="btn btn-primary">Submit</button>
+      </div>
+    </div>
+  </div>
+  <script src="admin-dashboard.js"></script>
+</body>
+</html>

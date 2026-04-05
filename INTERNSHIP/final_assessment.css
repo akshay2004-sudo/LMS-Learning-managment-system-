@@ -1,0 +1,47 @@
+body{
+    margin:0;
+    height:100vh;
+    display:flex;justify-content:center;align-items:center;
+    background:url(bg.jpg) no-repeat center/cover fixed;
+    font-family:Poppins,sans-serif;
+    transition:.4s;
+}
+body.dark{background:#0a0f17;}
+
+#theme-toggle{
+    position:absolute;top:20px;right:20px;
+    font-size:26px;background:none;border:none;color:white;cursor:pointer;
+}
+
+/* 📌 LIQUID GLASS CARD */
+.glass-container{
+    width:500px;padding:30px;border-radius:22px;
+    background:rgba(255,255,255,.35);
+    backdrop-filter:blur(18px) saturate(160%);
+    box-shadow:0 0 35px rgba(0,0,0,.35);
+    animation:fade .7s;text-align:center;
+}
+body.dark .glass-container{
+    background:rgba(255,255,255,.07);color:white;
+}
+
+@keyframes fade{0%{opacity:0;transform:scale(.92);}100%{opacity:1;}}
+
+ul{text-align:left;margin-top:14px;line-height:1.7;}
+.hidden{display:none;}
+
+#timer{font-size:24px;font-weight:600;margin:15px 0;}
+
+.option{
+    padding:12px;margin:8px;border-radius:8px;cursor:pointer;
+    background:rgba(0,0,0,.09);transition:.25s;font-size:16px;
+}
+.option:hover{background:#0077ff;color:white;}
+
+.btn{
+    width:100%;padding:12px;font-size:17px;border:none;border-radius:8px;
+    background:#0077ff;color:white;margin-top:20px;cursor:pointer;
+}
+.btn:hover{opacity:.85;}
+.secondary{background:#555;}
+.start{font-size:18px;font-weight:600;}

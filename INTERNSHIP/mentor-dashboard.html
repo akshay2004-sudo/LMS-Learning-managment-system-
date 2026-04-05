@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mentor Dashboard — Cognifly</title>
+    <link rel="stylesheet" href="mentor-dashboard.css">
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <header class="topbar glass">
+        <h2>Cognifly — Mentor Dashboard</h2>
+
+        <div class="actions">
+            <span id="mentor-name-display"></span>
+            <button id="theme-toggle" class="btn">🌙</button>
+            <button id="logout" class="btn danger">Logout</button>
+        </div>
+    </header>
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar glass">
+            <nav>
+                <a class="active" data-page="dashboard">Dashboard</a>
+                <a data-page="courses">My Courses</a>
+                <a data-page="create">Create Course</a>
+                <a data-page="settings">Settings</a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main>
+
+            <!-- DASHBOARD -->
+            <section id="page-dashboard" class="page">
+                <h3>Your Stats</h3>
+
+                <div class="stats">
+                    <div class="card glass">
+                        <h4>Total Courses</h4>
+                        <div id="total-courses" class="num">1</div>
+                    </div>
+
+                    <div class="card glass">
+                        <h4>Approved Courses</h4>
+                        <div id="approved-courses" class="num">1</div>
+                    </div>
+
+                    <div class="card glass">
+                        <h4>Pending Courses</h4>
+                        <div id="pending-courses" class="num">0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MY COURSES PAGE -->
+            <section id="page-courses" class="page hidden">
+                <h3>Your Courses</h3>
+                <div id="courses-list"></div>
+            </section>
+
+            <!-- CREATE COURSE (STEP 1 + STEP 2) -->
+            <section id="page-create" class="page hidden">
+
+                <!-- STEP 1 -->
+                <div id="course-step-1" class="glass panel">
+                    <h3>Step 1 — Course Details</h3>
+
+                    <label>Course Name</label>
+                    <input id="course-name" type="text">
+
+                   <label>Course Thumbnail (Image)</label>
+                    <input id="course-photo" type="file" accept="image/*">
+
+                    <label>Introduction Video (30–60 seconds)</label>
+                    <input id="course-intro-video" type="file" accept="video/*">
+
+
+                    <label>Course Overview (3 lines)</label>
+                    <textarea id="course-overview" rows="3"></textarea>
+
+                    <label>What You Will Learn (4–5 bullet points)</label>
+                    <textarea id="course-learn" rows="5" placeholder="- Point 1&#10;- Point 2&#10;- Point 3"></textarea>
+
+                    <button id="next-step" class="btn primary full">Next Step →</button>
+                </div>
+
+                <!-- STEP 2 -->
+                <div id="course-step-2" class="glass panel hidden">
+                    <h3>Step 2 — Course Content</h3>
+                    <h4>videos(max10)</h4>
+                    <div id="video-upload-area"></div>
+                    <button id="add-video" class="btn">+ Add Video</button>
+                    <h4>notes (min 1)</h4>
+                    <div id="notes-upload-area"></div>
+                    <button id="add-notes" class="btn">+ Add Notes</button>
+
+                    <h4>Quiz Questions (Max 20)</h4>
+                    <button id="add-quiz" class="btn">+ Add Quiz Question</button>
+                    <div id="quiz-area"></div>
+
+                    <h4>Final Assessment (Max 20)</h4>
+                    <button id="add-final" class="btn">+ Add Final Question</button>
+                    <div id="final-area"></div>
+
+                    <button id="back-step" class="btn full">← Back to Step 1</button>
+                    <button id="submit-course" class="btn primary full" disabled>
+                        Submit Course
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- SETTINGS -->
+            <section id="page-settings" class="page hidden glass panel">
+                <h3>Account Settings</h3>
+
+                <label>Email (Cannot change)</label>
+                <input id="mentor-email" type="text" disabled>
+
+                <label>Name (Cannot change)</label>
+                <input id="mentor-name" type="text" disabled>
+
+                <label>Change Password</label>
+                <input id="mentor-password" type="password">
+
+                <button id="save-password" class="btn primary">Update Password</button>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="mentor-dashboard.js"></script>
+</body>
+</html>

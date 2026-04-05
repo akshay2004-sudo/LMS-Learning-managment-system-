@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Assessment | Cognifly LMS</title>
+<link rel="stylesheet" href="final_assessment.css">
+</head>
+
+<body class="light">
+
+<button id="theme-toggle">🌙</button>
+
+<div class="glass-container">
+
+    <h1 class="heading">Final Assessment</h1>
+    <p class="sub">Read the instructions carefully before starting.</p>
+
+    <!-- 📌 INSTRUCTION AREA -->
+    <div id="instruction-box">
+        <h2>📘 Instructions</h2>
+        <ul>
+            <li>Exam contains <b>20 questions</b>.</li>
+            <li>Total time allowed: <b>15 minutes</b>.</li>
+            <li>No going back once you move to next question.</li>
+            <li>Do not refresh or switch tabs purposefully.</li>
+            <li>Minimum score required to pass: <b>15/20</b>.</li>
+        </ul>
+        <button id="start-btn" class="btn start">Start Exam 🚀</button>
+    </div>
+
+    <!-- 📝 QUIZ AREA -->
+    <div id="exam-area" class="hidden">
+        <div id="timer">15:00</div>
+        <div id="quiz-box"></div>
+    </div>
+
+    <!-- 🏁 RESULT AREA -->
+    <div id="result-box" class="hidden">
+        <h2>Assessment Complete 🔥</h2>
+        <p id="score"></p>
+
+        <button id="certificate-btn" class="btn hidden">Download Certificate</button>
+        <button class="btn secondary" onclick="location.href='explain1.html'">Back to Course</button>
+    </div>
+
+</div>
+
+<script src="final_assessment.js"></script>
+</body>
+</html>

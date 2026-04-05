@@ -1,0 +1,43 @@
+[ {
+  "id" : 1,
+  "studentEmail" : "student@gmail.com",
+  "studentName" : null,
+  "score" : 15,
+  "completionDate" : "2025-12-04"
+}, {
+  "id" : 2,
+  "studentEmail" : "student@gmail.com",
+  "studentName" : null,
+  "score" : 7,
+  "completionDate" : "2025-12-04"
+}, {
+  "id" : 3,
+  "studentEmail" : "student@gmail.com",
+  "studentName" : null,
+  "score" : 15,
+  "completionDate" : "2025-12-04"
+}, {
+  "id" : 4,
+  "studentEmail" : "student@gmail.com",
+  "studentName" : null,
+  "score" : 15,
+  "completionDate" : "2025-12-04"
+}, {
+  "id" : 5,
+  "studentEmail" : "student@gmail.com",
+  "studentName" : null,
+  "score" : 15,
+  "completionDate" : "2025-12-04"
+}, {
+  "id" : 6,
+  "studentEmail" : "student@gmail.com",
+  "studentName" : null,
+  "score" : 15,
+  "completionDate" : "2025-12-04"
+}, {
+  "id" : 7,
+  "studentEmail" : "student@gmail.com",
+  "studentName" : null,
+  "score" : 15,
+  "completionDate" : "2025-12-06"
+} ]
